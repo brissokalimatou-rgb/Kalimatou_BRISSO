@@ -1,0 +1,26 @@
+<?php
+include("connexobjet.php");
+
+$idcom = connexobjet("magasin", "myparam");
+
+$nom = $_POST[Nom""];
+$prenom    = $_POST["prenom"];
+$prix       = $_POST["prix"];
+$categorie  = $_POST["categorie"];
+
+$requete = "INSERT INTO article (id_article, design, prix, categorie) 
+            VALUES ('$idarticle', '$design', '$prix', '$categorie')";
+
+$result = $idcom->query($requete);
+
+if (!$result)
+{
+    echo "Erreur :" .$idcom ->error;
+}
+else
+{
+    echo "L'article a été ajouté avec succès !";
+}
+
+$idcom->close();
+?>
